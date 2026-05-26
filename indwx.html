@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добро пожаловать</title>
+</head>
+<body>
+    <h1 style="text-align: center;">Привет! Разрешите доступ к вашему местоположению</h1>
+    <button onclick="getLocation()">Показать Мое Местоположение</button>
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showPosition);
+            } else {
+                alert("Ваше устройство не поддерживает Геолокацию.");
+            }
+        }
+
+        function showPosition(position) {
+            alert(`Широта: ${position.coords.latitude}, Долгота: ${position.coords.longitude}`);
+        }
+    </script>
+</body>
+</html>
